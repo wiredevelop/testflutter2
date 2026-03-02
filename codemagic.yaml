@@ -1,0 +1,51 @@
+workflows:
+  build_android_ios:
+    name: Build Android and iOS
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        BASE_URL: "https://nomel.wiredevelop.pt/api"
+        BUNDLE_ID: "com.example.nomel"
+      android_signing:
+        - keystore_reference
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: $BUNDLE_ID
+
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+        - pattern: master
+          include: true
+          source: true
+
+    scripts:
+      - name: Flutter pub get
+        script: |
+          flutter pub get
+
+      - name: Run tests
+        script: |
+          flutter test
+
+      - name: Build Android AAB
+        script: |
+          flutter build appbundle --release --dart-define=BASE_URL=$BASE_URL
+
+      - name: Build iOS IPA
+        script: |
+          flutter build ipa --release --dart-define=BASE_URL=$BASE_URL
+
+    artifacts:
+      - build/app/outputs/**/*.aab
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
