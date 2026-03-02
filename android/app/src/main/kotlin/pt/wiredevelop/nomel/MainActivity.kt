@@ -1,4 +1,4 @@
-package com.example.nomel
+package pt.wiredevelop.nomel
 
 import io.flutter.embedding.android.FlutterActivity
 

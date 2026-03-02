@@ -13,10 +13,10 @@ This project includes `codemagic.yaml` with one workflow:
 
 ## 2) Configure app identifiers
 
-Current IDs in this project are template defaults:
+Current IDs in this project:
 
-- Android: `com.example.nomel`
-- iOS: `com.example.nomel`
+- Android: `pt.wiredevelop.nomel`
+- iOS: `pt.wiredevelop.nomel`
 
 Before store submission, replace these with your real identifiers.
 
@@ -26,7 +26,7 @@ Before store submission, replace these with your real identifiers.
 - Set variable (optional override):
   - `BASE_URL=https://nomel.wiredevelop.pt/api`
 - Set variable (must match iOS bundle id):
-  - `BUNDLE_ID=com.example.nomel`
+  - `BUNDLE_ID=pt.wiredevelop.nomel`
 
 ## 4) Android signing
 

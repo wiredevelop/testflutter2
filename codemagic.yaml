@@ -10,7 +10,7 @@ workflows:
       cocoapods: default
       vars:
         BASE_URL: "https://nomel.wiredevelop.pt/api"
-        BUNDLE_ID: "com.example.nomel"
+        BUNDLE_ID: "pt.wiredevelop.nomel"
       android_signing:
         - keystore_reference
       ios_signing:
